@@ -1,0 +1,1 @@
+oc apply -f C:\projects\_OpenShift\testOpenshift\basic-yaml\nginx-test.yaml

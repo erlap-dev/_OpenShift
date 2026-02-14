@@ -1,0 +1,36 @@
+
+2. Créer les objets de build dans OpenShift
+Nous allons d'abord créer une configuration de construction (Build Configuration) qui attend des fichiers locaux plutôt qu'un lien Git.
+
+
+# Créer le projet (si pas déjà fait)
+>> oc new-project dotnet-local
+
+# Créer la config de build en mode "binary"
+
+>> oc new-build --name=my-dotnet-app --image-stream=dotnet:8.0-ubi8 --binary
+
+C'est ici que la magie opère. Vous allez "pousser" le contenu de votre dossier C:\test vers le cluster. OpenShift va compresser le dossier, l'envoyer au démon de build et démarrer la compilation.
+PowerShell
+>> oc start-build my-dotnet-app --from-dir=.\ --follow
+
+
+
+. Créer l'application à partir du build
+Une fois que le build est terminé (statut "Complete"), vous devez dire à OpenShift de créer un déploiement basé sur l'image qu'il vient de fabriquer :
+
+>> oc new-app my-dotnet-app
+
+. Exposer l'application
+Par défaut, l'application est créée mais elle n'est pas accessible depuis votre navigateur Windows 11. Il faut créer une Route :
+
+>> oc expose svc/my-dotnet-app
+
+Pour obtenir l'URL finale :
+
+
+>> oc get route my-dotnet-app
+
+
+pour finir 
+http://my-dotnet-app-addition.apps-crc.testing/add?a=5&b=10

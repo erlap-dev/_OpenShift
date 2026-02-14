@@ -1,0 +1,59 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: erl-test-openshift
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-web
+  namespace: erl-test-openshift
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: docker.io/bitnami/nginx:latest
+        ports:
+        - containerPort: 8080
+ # --- AJOUT ICI ---
+        resources:
+          requests:
+            memory: "128Mi"   # RAM minimum garantie
+            cpu: "100m"       # CPU minimum (10% d'un cœur)
+          limits:
+            memory: "256Mi"   # RAM maximum autorisée
+            cpu: "500m"       # CPU maximum (50% d'un cœur)
+        # -----------------       
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+  namespace: erl-test-openshift
+spec:
+  selector:
+    app: nginx
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: nginx-route
+  namespace: erl-test-openshift
+spec:
+  to:
+    kind: Service
+    name: nginx-service
+  port:
+    targetPort: 8080

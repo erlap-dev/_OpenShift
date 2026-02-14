@@ -1,0 +1,3 @@
+helm install --debug --dry-run mon-ngix ./mon-nginx
+
+helm install --debug mon-ngix ./mon-nginx

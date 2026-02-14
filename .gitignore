@@ -1,0 +1,47 @@
+# Build results
+bin/
+obj/
+out/
+Debug/
+Release/
+
+# Visual Studio cache
+.vs/
+*.user
+*.suo
+
+# NuGet packages
+*.nupkg
+packages/
+*.snupkg
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Resharper / Rider
+_ReSharper*/
+*.DotSettings.user
+
+# Visual Studio Code
+.vscode/
+
+# DotNet tools
+*.dbmdl
+*.jfm
+
+# Publish output
+publish/
+
+# Environment files
+*.env
+
+# Backup files
+*.bak
+*.orig
+
+# Generated files
+Generated/

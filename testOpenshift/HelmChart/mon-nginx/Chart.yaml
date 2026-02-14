@@ -1,0 +1,10 @@
+apiVersion: v2
+name: mon-nginx
+description: Mon premier Helm Chart Nginx sur OpenShift Local
+type: application
+
+# La version du Chart (votre code de déploiement)
+version: 0.1.0
+
+# La version de l'application (le logiciel Nginx lui-même)
+appVersion: "lastest"
